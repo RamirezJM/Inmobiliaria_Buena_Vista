@@ -1,0 +1,24 @@
+
+
+<div class="container py-5">
+  <h1 class="my-6 text-center">Propiedades Disponibles</h1>
+
+  <div class="row g-4">
+    <% @properties.each do |property| %>
+      <div class="sm:col-8 md:col-4">
+        <div class="card h-100 shadow-sm">
+          <%= image_tag property.image_url, class: "card-img-top", alt: property.title %>
+          <div class="card-body">
+            <h5 class="card-title"><%= property.title %></h5>
+            <p class="card-text">Precio desde: <strong><%= property.price %> UF</strong></p>
+            <ul class="list-unstyled small text-muted">
+              <li>Departamentos: <%= property.apartments_count %></li>
+              <li>Piscina: <%= property.has_pool ? "Sí" : "No" %></li>
+              <li>Pet Friendly: <%= property.pet_friendly ? "Sí" : "No" %></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
